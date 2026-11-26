@@ -129,5 +129,39 @@ export const clearInterviewHistory = async () => {
   return res.data;
 };
 
+// Cheatsheet module APIs
+export const getCheatsheetsList = async () => {
+  try {
+    const res = await api.get('/api/cheatsheet/list');
+    return res.data;
+  } catch (err) {
+    return null;
+  }
+};
+
+export const getCompanyCheatsheet = async (companyName) => {
+  try {
+    const res = await api.get(`/api/cheatsheet/${encodeURIComponent(companyName)}`);
+    return res.data;
+  } catch (err) {
+    return null;
+  }
+};
+
+export const generateCustomCheatsheet = async (payload) => {
+  const res = await api.post('/api/cheatsheet/generate', payload);
+  return res.data;
+};
+
+export const getCheatsheetQuickTips = async () => {
+  try {
+    const res = await api.get('/api/cheatsheet/quick-tips/all');
+    return res.data;
+  } catch (err) {
+    return { success: false, tips: [] };
+  }
+};
+
 export default api;
+
 

@@ -28,11 +28,13 @@ try:
     from backend.api.resume import router as resume_router
     from backend.api.interview import router as interview_router
     from backend.api.report import router as report_router
+    from backend.api.cheatsheet import router as cheatsheet_router
     from backend.services.groq_service import groq_service
 except ImportError:
     from api.resume import router as resume_router
     from api.interview import router as interview_router
     from api.report import router as report_router
+    from api.cheatsheet import router as cheatsheet_router
     from services.groq_service import groq_service
 
 app = FastAPI(
@@ -64,6 +66,7 @@ async def extract_groq_key_from_header(request: Request, call_next):
 app.include_router(resume_router)
 app.include_router(interview_router)
 app.include_router(report_router)
+app.include_router(cheatsheet_router)
 
 
 @app.get("/")

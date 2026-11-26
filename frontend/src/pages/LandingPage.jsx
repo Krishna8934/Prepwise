@@ -11,11 +11,18 @@ import {
   RotateCcw, 
   History, 
   TrendingUp, 
-  CheckCircle2 
+  CheckCircle2,
+  BookOpen
 } from 'lucide-react';
 import { getComparisonMetrics } from '../services/historyStorage';
 
-export default function LandingPage({ onStart, onOpenHistory, groqConnected, onOpenApiKeyModal }) {
+export default function LandingPage({ 
+  onStart, 
+  onOpenHistory, 
+  onOpenCheatsheets,
+  groqConnected, 
+  onOpenApiKeyModal 
+}) {
   const [metrics, setMetrics] = useState(null);
 
   useEffect(() => {
@@ -36,10 +43,13 @@ export default function LandingPage({ onStart, onOpenHistory, groqConnected, onO
             <span>Next-Gen Voice AI Interview Platform</span>
           </div>
 
-          <div className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-full bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 text-xs font-semibold">
-            <Building2 className="w-3.5 h-3.5 text-indigo-400" />
-            <span>TCS • Infosys • Wipro • Accenture • Amazon • Startup Modes</span>
-          </div>
+          <button
+            onClick={() => onOpenCheatsheets && onOpenCheatsheets('TCS')}
+            className="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-full bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 hover:text-white hover:border-brand-500/50 hover:bg-indigo-500/25 transition-all text-xs font-semibold"
+          >
+            <BookOpen className="w-3.5 h-3.5 text-brand-400" />
+            <span>TCS • Infosys • Amazon • Wipro • Accenture Cheatsheets Available</span>
+          </button>
         </div>
 
         {/* Headline */}
@@ -50,7 +60,7 @@ export default function LandingPage({ onStart, onOpenHistory, groqConnected, onO
 
         {/* Subtitle */}
         <p className="max-w-2xl mx-auto text-base sm:text-lg text-slate-300 leading-relaxed mb-8 font-normal">
-          Upload your resume and experience a realistic, company-specific mock interview with AI speech coaching, instant answer retry drills, and persistent progress tracking.
+          Upload your resume and experience a realistic, company-specific mock interview with AI speech coaching, instant answer retry drills, and insider company placement cheatsheets.
         </p>
 
         {/* Previous Progress Alert if history exists */}
@@ -70,8 +80,8 @@ export default function LandingPage({ onStart, onOpenHistory, groqConnected, onO
           </div>
         )}
 
-        {/* Primary CTA */}
-        <div className="flex flex-col items-center justify-center gap-3 mb-16">
+        {/* Primary CTA Buttons */}
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-12">
           <button
             onClick={onStart}
             className="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-brand-600 via-indigo-600 to-purple-600 hover:from-brand-500 hover:to-purple-500 text-white font-bold text-base shadow-2xl shadow-brand-500/30 hover:scale-105 transition-all duration-200 flex items-center justify-center space-x-3 group"
@@ -81,14 +91,24 @@ export default function LandingPage({ onStart, onOpenHistory, groqConnected, onO
             <ArrowRight className="w-4 h-4 text-brand-200 group-hover:translate-x-1 transition-transform" />
           </button>
 
-          {!groqConnected && (
-            <div className="flex items-center justify-center space-x-2 text-xs text-amber-300/90 pt-1">
-              <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
-              <span>Groq API Key Required. <button onClick={onOpenApiKeyModal} className="underline font-bold text-amber-200 hover:text-white">Enter key</button> for real Llama-3.3-70b interview generation.</span>
-            </div>
-          )}
+          <button
+            onClick={() => onOpenCheatsheets && onOpenCheatsheets('TCS')}
+            className="w-full sm:w-auto px-6 py-4 rounded-2xl bg-slate-900 border border-slate-800 hover:border-brand-500/50 hover:bg-slate-800/80 text-white font-bold text-base transition-all duration-200 flex items-center justify-center space-x-2.5 shadow-xl hover:scale-105"
+          >
+            <BookOpen className="w-5 h-5 text-brand-400" />
+            <span>Company Cheatsheets</span>
+            <span className="px-1.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-brand-500/20 text-brand-300 border border-brand-500/30">
+              New
+            </span>
+          </button>
         </div>
 
+        {!groqConnected && (
+          <div className="flex items-center justify-center space-x-2 text-xs text-amber-300/90 -mt-6 mb-12">
+            <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
+            <span>Groq API Key Required. <button onClick={onOpenApiKeyModal} className="underline font-bold text-amber-200 hover:text-white">Enter key</button> for real Llama-3.3-70b interview generation.</span>
+          </div>
+        )}
 
         {/* Mock Interface Preview Card */}
         <div className="relative max-w-3xl mx-auto rounded-3xl glass-panel-glow p-4 sm:p-6 border border-slate-800 shadow-2xl overflow-hidden mb-12 text-left">
@@ -153,14 +173,32 @@ export default function LandingPage({ onStart, onOpenHistory, groqConnected, onO
             Engineered Beyond Static Placement Portals
           </h2>
           <p className="text-sm text-slate-400 mt-1">
-            Dynamic resume personalization, company round roadmaps, and verbal feedback Freshersworld can't offer.
+            Dynamic resume personalization, company cheatsheets, and verbal feedback Freshersworld can't offer.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           
+          <div 
+            onClick={() => onOpenCheatsheets && onOpenCheatsheets('TCS')}
+            className="p-6 rounded-2xl glass-card hover:glass-panel transition-all cursor-pointer group border-brand-500/30"
+          >
+            <div className="w-10 h-10 rounded-xl bg-brand-500/20 border border-brand-500/30 flex items-center justify-center text-brand-400 mb-4 group-hover:scale-110 transition-transform">
+              <BookOpen className="w-5 h-5" />
+            </div>
+            <div className="flex items-center space-x-1.5 mb-2">
+              <h3 className="text-base font-bold text-white font-['Outfit']">Company Cheatsheets</h3>
+              <span className="text-[9px] uppercase px-1.5 py-0.2 rounded font-extrabold bg-brand-500/30 text-brand-300">
+                New
+              </span>
+            </div>
+            <p className="text-xs text-slate-400 leading-relaxed">
+              Exhaustive round blueprints, high-frequency technical questions, STAR model answers, and 60-min revision cheat codes for TCS, Infosys, Amazon, and Startups.
+            </p>
+          </div>
+
           <div className="p-6 rounded-2xl glass-card hover:glass-panel transition-all">
-            <div className="w-10 h-10 rounded-xl bg-brand-500/20 border border-brand-500/30 flex items-center justify-center text-brand-400 mb-4">
+            <div className="w-10 h-10 rounded-xl bg-indigo-500/20 border border-indigo-500/30 flex items-center justify-center text-indigo-400 mb-4">
               <Building2 className="w-5 h-5" />
             </div>
             <h3 className="text-base font-bold text-white mb-2 font-['Outfit']">Company Placement Modes</h3>
@@ -180,7 +218,7 @@ export default function LandingPage({ onStart, onOpenHistory, groqConnected, onO
           </div>
 
           <div className="p-6 rounded-2xl glass-card hover:glass-panel transition-all">
-            <div className="w-10 h-10 rounded-xl bg-indigo-500/20 border border-indigo-500/30 flex items-center justify-center text-indigo-400 mb-4">
+            <div className="w-10 h-10 rounded-xl bg-purple-500/20 border border-purple-500/30 flex items-center justify-center text-purple-400 mb-4">
               <TrendingUp className="w-5 h-5" />
             </div>
             <h3 className="text-base font-bold text-white mb-2 font-['Outfit']">Session History & Progress</h3>

@@ -8,6 +8,7 @@ import InterviewSetupPage from './pages/InterviewSetupPage';
 import InterviewRoomPage from './pages/InterviewRoomPage';
 import ProcessingPage from './pages/ProcessingPage';
 import ResultsDashboardPage from './pages/ResultsDashboardPage';
+import CompanyCheatsheetPage from './pages/CompanyCheatsheetPage';
 import { checkHealth, getStoredGroqKey, updateGroqKey } from './services/api';
 
 export default function App() {
@@ -21,6 +22,7 @@ export default function App() {
   const [rawResumeText, setRawResumeText] = useState('');
   const [sessionData, setSessionData] = useState(null);
   const [initialQuestion, setInitialQuestion] = useState(null);
+  const [activeCheatsheetCompany, setActiveCheatsheetCompany] = useState('TCS');
   const [interviewConfig, setInterviewConfig] = useState({
     interview_type: 'Mixed',
     difficulty: 'Medium',
@@ -57,6 +59,28 @@ export default function App() {
       return;
     }
     setCurrentStep('upload');
+  };
+
+  const handleOpenCheatsheet = (company = 'TCS') => {
+    setActiveCheatsheetCompany(company);
+    setCurrentStep('cheatsheet');
+  };
+
+  const handleStartCompanyInterviewFromCheatsheet = (company) => {
+    setInterviewConfig(prev => ({
+      ...prev,
+      target_company: company
+    }));
+
+    if (candidateProfile) {
+      setCurrentStep('setup');
+    } else {
+      if (!groqConnected) {
+        setIsApiKeyModalOpen(true);
+        return;
+      }
+      setCurrentStep('upload');
+    }
   };
 
   const handleResumeParsed = ({ profile, rawText }) => {
@@ -100,6 +124,7 @@ export default function App() {
         groqConnected={groqConnected}
         onOpenApiKeyModal={() => setIsApiKeyModalOpen(true)}
         onOpenHistoryModal={() => setIsHistoryModalOpen(true)}
+        onOpenCheatsheet={() => handleOpenCheatsheet('TCS')}
         onResetInterview={handleResetInterview}
         currentStep={currentStep}
       />
@@ -110,6 +135,19 @@ export default function App() {
           <LandingPage 
             onStart={handleStartFromLanding} 
             onOpenHistory={() => setIsHistoryModalOpen(true)}
+            onOpenCheatsheets={handleOpenCheatsheet}
+            groqConnected={groqConnected}
+            onOpenApiKeyModal={() => setIsApiKeyModalOpen(true)}
+          />
+        )}
+
+        {currentStep === 'cheatsheet' && (
+          <CompanyCheatsheetPage
+            initialCompany={activeCheatsheetCompany}
+            candidateProfile={candidateProfile}
+            rawResumeText={rawResumeText}
+            onStartCompanyInterview={handleStartCompanyInterviewFromCheatsheet}
+            onBackToLanding={() => setCurrentStep('landing')}
             groqConnected={groqConnected}
             onOpenApiKeyModal={() => setIsApiKeyModalOpen(true)}
           />
@@ -129,11 +167,12 @@ export default function App() {
             rawResumeText={rawResumeText}
             onInterviewStarted={handleInterviewStarted}
             onBackToUpload={() => setCurrentStep('upload')}
+            onOpenCheatsheet={handleOpenCheatsheet}
+            initialCompany={interviewConfig.target_company}
             groqConnected={groqConnected}
             onOpenApiKeyModal={() => setIsApiKeyModalOpen(true)}
           />
         )}
-
 
         {currentStep === 'interview' && sessionData && initialQuestion && (
           <InterviewRoomPage

@@ -9,6 +9,15 @@ Prepwise is a full-stack, production-quality AI mock interview platform that sim
 ## 🌟 Core Features
 
 - 📄 **Resume-Tailored Questioning**: Extracts skills, frameworks, and project bullet points from text-based PDF resumes using Groq LLMs.
+- 📖 **Company-Specific Cheatsheet Module**:
+  - Deep-dive hiring track guides for **TCS, Infosys, Amazon, Wipro, Accenture, Google, and Tech Startups**.
+  - **Round Blueprints**: Selection patterns, syllabus breakdown, test durations, and insider cutoff tips.
+  - **High-Frequency Question Bank**: Model answers, evaluation criteria, red-flag pitfalls, and follow-up probes.
+  - **Self-Test Flashcard Mode**: Practice active recall by hiding model answers until revealed.
+  - **Audio Read-Aloud & Micro-Voice Drills**: Listen to questions spoken aloud and practice speaking answers.
+  - **Behavioral STAR Drills**: Company-specific HR/Managerial questions with Situation, Task, Action, Result breakdowns.
+  - **60-Minute Last-Minute Cheat Codes**: Essential mental shortcuts, formula sheets, and pre-interview checklists.
+  - **On-Demand AI Generator**: Generate a bespoke, comprehensive cheatsheet for *any* company and role on-the-fly using Groq Llama-3.3.
 - 🎙️ **Natural Voice Interaction**: Complete voice conversation with real-time Speech-to-Text (STT) and native Text-to-Speech (TTS) synthesis.
 - ⚡ **Dynamic Follow-Up Logic**: Evaluates every spoken answer in real-time. Automatically probes shallow explanations, explores trade-offs, and transitions smoothly across topics.
 - 🎯 **Configurable Interview Modes**:
@@ -81,11 +90,15 @@ prepwise/
 │   │   ├── resume.py            # PDF upload & profile analysis endpoints
 │   │   ├── interview.py         # Session creation, answer submission, status
 │   │   ├── report.py            # Final performance report generation
+│   │   ├── cheatsheet.py        # Curated & dynamic AI cheatsheet endpoints
 │   │   └── session_store.py     # In-memory interview session cache
+│   ├── data/
+│   │   └── company_cheatsheets.py # Knowledge base of hiring rounds, questions & cheat codes
 │   ├── services/
 │   │   ├── groq_service.py      # Groq LLM wrapper with structured JSON parsing
 │   │   ├── resume_parser.py     # Resume structuring & heuristic fallback
 │   │   ├── interview_engine.py  # Adaptive question & dynamic follow-up engine
+│   │   ├── cheatsheet_service.py# Cheatsheet provider & on-demand Groq generator
 │   │   └── evaluation_service.py# Per-answer scoring & final report generator
 │   ├── models/
 │   │   └── schemas.py           # Pydantic data models
@@ -99,7 +112,7 @@ prepwise/
 ├── frontend/
 │   ├── src/
 │   │   ├── components/
-│   │   │   ├── Navbar.jsx           # Header with logo & live Groq status
+│   │   │   ├── Navbar.jsx           # Header with cheatsheets & live status
 │   │   │   ├── ApiKeyModal.jsx      # Runtime Groq API key configuration
 │   │   │   ├── AvatarVisualizer.jsx # Animated AI interviewer avatar
 │   │   │   ├── QuestionCard.jsx     # Spoken question display & audio replay
@@ -107,17 +120,20 @@ prepwise/
 │   │   │   ├── TranscriptDrawer.jsx # Expandable conversation history log
 │   │   │   └── ScoreGauge.jsx       # SVG radial score gauge
 │   │   ├── data/
-│   │   │   └── sampleResumes.js     # One-click sample candidate profiles
+│   │   │   ├── sampleResumes.js     # One-click sample candidate profiles
+│   │   │   └── companyCheatsheetsData.js # Pre-baked placement blueprints & questions
 │   │   ├── pages/
-│   │   │   ├── LandingPage.jsx      # Hero, features & mock preview
+│   │   │   ├── LandingPage.jsx      # Hero, features & cheatsheet launchpad
+│   │   │   ├── CompanyCheatsheetPage.jsx # Full interactive company cheatsheet hub
 │   │   │   ├── ResumeUploadPage.jsx # PDF dropzone & staged parsing checklist
-│   │   │   ├── InterviewSetupPage.jsx # Profile summary & configuration controls
+│   │   │   ├── InterviewSetupPage.jsx # Profile summary & company track controls
 │   │   │   ├── InterviewRoomPage.jsx# Live voice interview room
 │   │   │   ├── ProcessingPage.jsx   # Animated synthesis progress screen
 │   │   │   └── ResultsDashboardPage.jsx # Comprehensive scorecards & roadmap
 │   │   ├── services/
-│   │   │   ├── api.js               # Backend API client
-│   │   │   └── speech.js            # Web Speech API STT and TTS utilities
+│   │   │   ├── api.js               # Backend API client with cheatsheet methods
+│   │   │   ├── speech.js            # Web Speech API STT and TTS utilities
+│   │   │   └── historyStorage.js    # Persistent mock interview history
 │   │   ├── App.jsx                  # Main flow controller
 │   │   ├── index.css                # Tailwind CSS + custom glassmorphism styles
 │   │   └── main.jsx

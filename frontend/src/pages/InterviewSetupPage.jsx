@@ -12,7 +12,8 @@ import {
   CheckCircle2, 
   HelpCircle, 
   TrendingUp,
-  Award
+  Award,
+  BookOpen
 } from 'lucide-react';
 import { createInterviewSession } from '../services/api';
 import { getComparisonMetrics } from '../services/historyStorage';
@@ -116,10 +117,12 @@ export default function InterviewSetupPage({
   rawResumeText,
   onInterviewStarted,
   onBackToUpload,
+  onOpenCheatsheet,
+  initialCompany = 'TCS',
   groqConnected,
   onOpenApiKeyModal
 }) {
-  const [targetCompany, setTargetCompany] = useState('TCS');
+  const [targetCompany, setTargetCompany] = useState(initialCompany || 'TCS');
   const [interviewType, setInterviewType] = useState('Mixed');
   const [difficulty, setDifficulty] = useState('Medium');
   const [totalQuestions, setTotalQuestions] = useState(10);
@@ -367,6 +370,17 @@ export default function InterviewSetupPage({
                 <div className="p-2.5 rounded-xl bg-brand-500/10 border border-brand-500/20 text-[11px] text-brand-200">
                   <strong className="text-white">Interviewer Pro Tip:</strong> {currentPlan.tip}
                 </div>
+
+                {onOpenCheatsheet && (
+                  <button
+                    type="button"
+                    onClick={() => onOpenCheatsheet(targetCompany)}
+                    className="w-full py-2 px-3 rounded-xl bg-indigo-500/15 border border-indigo-500/30 hover:bg-indigo-500/25 hover:border-brand-500/50 text-indigo-300 hover:text-white text-xs font-bold transition-all flex items-center justify-center space-x-2 shadow-sm"
+                  >
+                    <BookOpen className="w-3.5 h-3.5 text-brand-400" />
+                    <span>View {targetCompany} Placement Cheatsheet & Questions</span>
+                  </button>
+                )}
               </div>
 
             </div>
