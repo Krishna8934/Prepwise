@@ -1,3 +1,7 @@
+/**
+ * Prepwise - Main Application Controller
+ * Manages interview workflow state, candidate profiles, and company cheatsheets.
+ */
 import React, { useState, useEffect } from 'react';
 import Navbar from './components/Navbar';
 import ApiKeyModal from './components/ApiKeyModal';
